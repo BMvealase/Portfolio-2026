@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bayanda Mvelase - Content Creator & Social Media Specialist</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #fff;
+            overflow-x: hidden;
+        }
+        
+        .dark-mode {
+            background: #0f0f0f;
+            color: #e0e0e0;
+        }
+        
+        .dark-mode nav {
+            background: rgba(20, 20, 20, 0.95);
+            border-bottom-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .dark-mode .hero {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+        }
+        
+        .dark-mode .campaign, .dark-mode .card, .dark-mode .stats {
+            background: #1a1a1a;
+            border-color: #333;
+        }
+        
+        .dark-mode footer {
+            background: #1a1a1a;
+            border-top-color: #333;
+        }
+        
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 0;
+        }
+        
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FF006E, #FB5607);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #666;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #FF006E, #FB5607);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+        
+        .theme-toggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            color: #666;
+            transition: transform 0.3s;
+        }
+        
+        .theme-toggle:hover {
+            transform: rotate(20deg);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #fff 0%, #f5f5f5 100%);
+            padding: 6rem 0 4rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 0, 110, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .hero-content {
+            text-align: center;
+            padding: 2rem 0;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #FF006E, #FB5607, #FFBE0B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.1;
+        }
+        
+        .tagline {
+            font-size: 22px;
+            color: #666;
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 4rem;
+        }
+        
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #FF006E, #FB5607);
+            color: white;
+            box-shadow: 0 4px 20px rgba(255, 0, 110, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255, 0, 110, 0.4);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #FF006E;
+            border: 2px solid #FF006E;
+        }
+        
+        .btn-secondary:hover {
+            background: #FF006E;
+            color: white;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 2rem;
+            padding: 3rem;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 42px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FF006E, #FB5607);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .stat-label {
+            font-size: 13px;
+            color: #999;
+            margin-top: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+        
+        .section-title {
+            font-size: 44px;
+            font-weight: 800;
+            margin: 4rem 0 1rem 0;
+            background: linear-gradient(135deg, #FF006E, #FB5607);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .section-subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 3rem;
+            max-width: 600px;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+            margin: 3rem 0 2rem 0;
+            overflow-x: auto;
+        }
+        
+        .tab-button {
+            padding: 1rem 2rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+            color: #999;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            white-space: nowrap;
+            font-weight: 600;
+            position: relative;
+            margin-bottom: -2px;
+        }
+        
+        .tab-button.active {
+            color: #FF006E;
+            border-bottom-color: #FF006E;
+        }
+        
+        .tab-button:hover {
+            color: #FF006E;
+        }
+        
+        .campaign {
+            background: white;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .campaign::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #FF006E, #FB5607, #FFBE0B);
+        }
+        
+        .campaign:hover {
+            border-color: #FF006E;
+            box-shadow: 0 8px 32px rgba(255, 0, 110, 0.15);
+            transform: translateY(-4px);
+        }
+        
+        .campaign-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            gap: 2rem;
+        }
+        
+        .campaign h3 {
+            font-size: 24px;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+        
+        .platform-badge {
+            background: linear-gradient(135deg, #FF006E, #FB5607);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .campaign-description {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .metric {
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.05), rgba(251, 86, 7, 0.05));
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(255, 0, 110, 0.1);
+        }
+        
+        .dark-mode .metric {
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.1), rgba(251, 86, 7, 0.1));
+        }
+        
+        .metric-number {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FF006E, #FB5607);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .metric-label {
+            font-size: 12px;
+            color: #999;
+            margin-top: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        .campaign-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: #FF006E;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 700;
+            transition: all 0.3s;
+            padding: 0.75rem 1.5rem;
+            background: rgba(255, 0, 110, 0.05);
+            border-radius: 50px;
+            border: 1px solid rgba(255, 0, 110, 0.2);
+        }
+        
+        .campaign-link:hover {
+            background: #FF006E;
+            color: white;
+            gap: 1rem;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .card {
+            background: white;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: 16px;
+            padding: 2.5rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.05) 0%, rgba(251, 86, 7, 0.05) 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .card:hover {
+            border-color: #FF006E;
+            transform: translateY(-6px);
+            box-shadow: 0 8px 32px rgba(255, 0, 110, 0.15);
+        }
+        
+        .card:hover::before {
+            opacity: 1;
+        }
+        
+        .card-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .card-icon {
+            font-size: 40px;
+            margin-bottom: 1rem;
+            color: #FF006E;
+        }
+        
+        .card h3 {
+            font-size: 20px;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+        
+        .card p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.7;
+        }
+        
+        .image-placeholder {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, #FF006E20, #FB560720);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            margin-bottom: 1.5rem;
+            border: 2px dashed rgba(255, 0, 110, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .campaign:hover .image-placeholder {
+            border-color: #FF006E;
+            background: linear-gradient(135deg, #FF006E30, #FB560730);
+        }
+        
+        footer {
+            background: white;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 4rem 0 2rem;
+            margin-top: 6rem;
+            text-align: center;
+        }
+        
+        footer h2 {
+            font-size: 36px;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FF006E, #FB5607);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        footer p {
+            font-size: 15px;
+            color: #999;
+            margin-bottom: 2.5rem;
+            font-weight: 500;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: white;
+            border: 2px solid rgba(255, 0, 110, 0.2);
+            color: #FF006E;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 22px;
+        }
+        
+        .dark-mode .social-links a {
+            background: #1a1a1a;
+        }
+        
+        .social-links a:hover {
+            background: linear-gradient(135deg, #FF006E, #FB5607);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(255, 0, 110, 0.3);
+        }
+        
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 0, 110, 0.2), transparent);
+            margin: 3rem 0;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .campaign {
+            animation: slideIn 0.6s ease-out forwards;
+        }
+        
+        .campaign:nth-child(2) { animation-delay: 0.1s; }
+        .campaign:nth-child(3) { animation-delay: 0.2s; }
+        .campaign:nth-child(4) { animation-delay: 0.3s; }
+        .campaign:nth-child(5) { animation-delay: 0.4s; }
+        
+        @media (max-width: 768px) {
+            nav .container {
+                padding: 0 1rem;
+            }
+            
+            .nav-links {
+                gap: 1.5rem;
+            }
+            
+            .hero {
+                padding: 4rem 0 3rem;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .tagline {
+                font-size: 18px;
+            }
+            
+            .campaign-header {
+                flex-direction: column;
+            }
+            
+            .platform-badge {
+                align-self: flex-start;
+            }
+            
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+                padding: 2rem;
+            }
+            
+            .stat-number {
+                font-size: 28px;
+            }
+            
+            .container {
+                padding: 0 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 32px;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="logo">BAYANDA</div>
+            <div class="nav-links">
+                <a onclick="scrollToSection('work')">Work</a>
+                <a onclick="scrollToSection('impact')">Impact</a>
+                <a onclick="scrollToSection('contact')">Contact</a>
+                <button class="theme-toggle" onclick="toggleTheme()" title="Toggle dark mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Creative Campaigns That Move</h1>
+                <p class="tagline">1.4M+ views. 8 brand partnerships. Real results.</p>
+                <div class="cta-buttons">
+                    <a href="#work" class="btn btn-primary">
+                        <i class="fas fa-play"></i> View Campaigns
+                    </a>
+                    <a href="mailto:mvelasebayanda@gmail.com" class="btn btn-secondary">
+                        Let's Collaborate
+                    </a>
+                </div>
+            </div>
+            
+            <div class="stats" id="impact">
+                <div class="stat">
+                    <div class="stat-number">1.4M+</div>
+                    <div class="stat-label">Total views</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">11.5K+</div>
+                    <div class="stat-label">Likes</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">Brands</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">206K</div>
+                    <div class="stat-label">Peak views</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <section id="work">
+            <h2 class="section-title">Featured Campaigns</h2>
+            <p class="section-subtitle">Verified results from brand partnerships across Instagram and TikTok. Each campaign tells a story of engagement, strategy, and authentic connection.</p>
+            
+            <div class="tabs">
+                <button class="tab-button active" onclick="switchTab(event, 'instagram')">
+                    <i class="fab fa-instagram"></i> Instagram Reels
+                </button>
+                <button class="tab-button" onclick="switchTab(event, 'tiktok')">
+                    <i class="fab fa-tiktok"></i> TikTok Videos
+                </button>
+            </div>
+            
+            <div id="instagram" class="tab-content active">
+                <div class="campaign">
+                    <div class="campaign-header">
+                        <div>
+                            <h3>4th Street Festive Edition</h3>
+                            <p class="campaign-description">Showcase of 4th Street's festive packaging campaign. Strategic product feature that drove significant engagement and brand awareness during peak season. This campaign demonstrates ability to create culturally relevant content.</p>
+                        </div>
+                        <span class="platform-badge">Instagram</span>
+                    </div>
+                    <div class="image-placeholder">
+                        <i class="fas fa-bottle-wine"></i>
+                    </div>
+                    <div class="metrics">
+                        <div class="metric">
+                            <div class="metric-number">1.1M</div>
+                            <div class="metric-label">Views</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-number">11K+</div>
+                            <div class="metric-label">Likes</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-number">33</div>
+                            <div class="metric-label">Saves</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-number">18</div>
+                            <div class="metric-label">Comments</div>
+                        </div>
+                    </div>
+                    <a href="https://www.instagram.com/reel/DTQFFaSgtCc/?igsh=MWUydnRicXFnNWpiNg==" class="campaign-link" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> View Campaign
+                    </a>
+                </div>
+                
+                <div class="campaign">
+                    <div class="campaign-header">
+                        <div>
+                            <h3>Sweet Hyper Mega Restock Vlog</h3>
+                            <p class="campaign-description">Experiential content documenting a restock vlog at Sweet Hyper Mega Woodmead. Authentic lifestyle content that generated high engagement and shares. Shows ability to create relatable, shareable moments.</p>
+                        </div>
+                        <span class="platform-badge">Instagram</span>
+                    </div>
+                    <div class="image-placeholder">
+                        <i class="fas fa-candy"></i>
+                    </div>
+                    <div class="metrics">
+                        <div class="metric">
+                            <div class="metric-number">11.9K</div>
+                            <div class="metric-label">Views</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-number">317</div>
+                            <div class="metric-label">Likes</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-number">44</div>
+                            <div class="metric-label">Saves</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-number">5</div>
+                            <div class="metric-label">Comments</div>
+                        </div>
+                    </div>
+                    <a href="https://www.instagram.com/reel/DQcK3QGgtkx/?igsh=N25mbmE0bWdiZXYw" class="campaign-link" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> View Campaign
+                    </a>
+                </div>
+                
+                <div class="campaign">
+                    <div class="campaign-header">
+                        <div>
+                            <h3>La Roche Posay Mela B3 Skincare</h3>
+                            <p class="campaign-description">Beauty product feature highlighting La Roche Posay's advanced skincare range. Educational content that positioned the brand as solution-focused. Demonstrates expertise in beauty and wellness content.</p>
+                        </div>
+                        <span class="platform-badge">Instagram</span>
+                    </div>
+                    <div class="image-placeholder">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <div class="metrics">
+                        <div class="metric">
+                            <div class="metric-number">5.7K</div>
+                            <div class="metric-label">Views</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-number">142</div>
+                            <div class="metric-label">Likes</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-number">5</div>
+                            <div class="metric-label">Saves</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-number">3</div>
+                            <div class="metric-label">Comments</div>
+                        </div>
+                    </div>
+                    <a href="https://www.instagram.com/reel/DIwThwvNLS6/?igsh=MWxpMG9jbmRyMzNsdg==" class="campaign-link" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> View Campaign
+                    </a>
+                </div>
+                
+                <div class="campaign">
+                    <div class="campaign-header">
+                        <div>
+                            <h3>Maybelline Fit Me Makeup Tutorial</h3>
+                            <p class="campaign-description">Educational makeup tutorial using Maybelline Fit Me range. Accessibility-focused content designed for beginner makeup enthusiasts. Shows ability to create educational, value-driven content.</p>
+                        </div>
+                        <span class="platform-badge">Instagram</span>
+                    </div>
+                    <div class="image-placeholder">
+                        <i class="fas fa-face-smile"></i>
+                    </div>
+                    <div class="metrics">
+                        <div class="metric">
+                            <div class="metric-number">5.4K</div>
+                            <div class="metric-label">Views</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-number">135</div>
+                            <div class="metric-label">Likes</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-number">6</div>
+                            <div class="metric-label">Saves</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-number">15</div>
+                            <div class="metric-label">Comments</div>
+                        </div>
+                    </div>
+                    <a href="https://www.instagram.com/reel/DFrpW0QN5Y0/?igsh=ZDEwNnN1b2k2Znp5" class="campaign-link" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> View Campaign
+                    </a>
+                </div>
+                
+                <div class="campaign">
+                    <div class="campaign-header">
+                        <div>
+                            <h3>Darling 1 Million 2X Braids</h3>
+                            <p class="campaign-description">Styling content featuring Darling hair braids. Lifestyle and beauty content showcasing protective styling with premium hair products. Demonstrates cultural relevance and community connection.</p>
+                        </div>
+                        <span class="platform-badge">Instagram</span>
+                    </div>
+                    <div class="image-placeholder">
+                        <i class="fas fa-wand-magic-sparkles"></i>
+                    </div>
+                    <div class="metrics">
+                        <div class="metric">
+                            <div class="metric-number">3.0K</div>
+                            <div class="metric-label">Views</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-number">180</div>
+                            <div class="metric-label">Likes</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-number">2</div>
+                            <div class="metric-label">Saves</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-number">4</div>
+                            <div class="metric-label">Comments</div>
+                        </div>
+                    </div>
+                    <a href="https://www.instagram.com/reel/DYOr8rqIZMc/?igsh=bnlyeDE1cmFyN2di" class="campaign-link" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> View Campaign
+                    </a>
+                </div>
+            </div>
+            
+            <div id="tiktok" class="tab-content">
+                <div class="campaign">
+                    <div class="campaign-header">
+                        <div>
+                            <h3>La Roche Posay Effaclar Acne Solutions</h3>
+                            <p class="campaign-description">Acne-focused skincare content educating on professional solutions for problem skin. Highly targeted content that resonated with specific audience need. 206K views shows strong algorithmic performance and audience resonance.</p>
+                        </div>
+                        <span class="platform-badge">TikTok</span>
+                    </div>
+                    <div class="image-placeholder">
+                        <i class="fas fa-droplet"></i>
+                    </div>
+                    <div class="metrics">
+                        <div class="metric">
+                            <div class="metric-number">206K</div>
+                            <div class="metric-label">Views</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-number">3.3K</div>
+                            <div class="metric-label">Likes</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-number">790</div>
+                            <div class="metric-label">Saves</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-number">62</div>
+                            <div class="metric-label">Comments</div>
+                        </div>
+                    </div>
+                    <a href="https://vt.tiktok.com/ZSx11j7xg/" class="campaign-link" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> View Campaign
+                    </a>
+                </div>
+                
+                <div class="campaign">
+                    <div class="campaign-header">
+                        <div>
+                            <h3>Maybelline Superstar Lipstick</h3>
+                            <p class="campaign-description">Beauty product feature showcasing iconic Maybelline lipstick. Trend-aligned beauty content designed for quick engagement and product visibility. Demonstrates ability to create trend-relevant content.</p>
+                        </div>
+                        <span class="platform-badge">TikTok</span>
+                    </div>
+                    <div class="image-placeholder">
+                        <i class="fas fa-lipstick"></i>
+                    </div>
+                    <div class="metrics">
+                        <div class="metric">
+                            <div class="metric-number">5.2K</div>
+                            <div class="metric-label">Views</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-number">65</div>
+                            <div class="metric-label">Likes</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-number">7</div>
+                            <div class="metric-label">Saves</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-number">5</div>
+                            <div class="metric-label">Comments</div>
+                        </div>
+                    </div>
+                    <a href="https://vt.tiktok.com/ZSx11RpWW/" class="campaign-link" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> View Campaign
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <div class="divider"></div>
+        
+        <section style="margin-top: 4rem; margin-bottom: 4rem;">
+            <h2 class="section-title">Why This Matters</h2>
+            <p class="section-subtitle">Here's what 1.4M+ views and 8 brand partnerships actually demonstrate.</p>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-content">
+                        <div class="card-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3>Proven reach & virality</h3>
+                        <p>1.4M+ views prove ability to create content that captures attention and drives platform algorithms organically. That 206K single video shows I understand what works.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <div class="card-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3>Brand partnership expertise</h3>
+                        <p>Successfully partnered with major FMCG and lifestyle brands (La Roche Posay, Maybelline, 4th Street, Darling). This means brands trust me to represent their values authentically.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Multi-platform mastery</h3>
+                        <p>I optimize content differently for each platform. Understanding TikTok's For You algorithm and Instagram's engagement metrics is crucial. I've mastered both.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <div class="card-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>Authentic audience engagement</h3>
+                        <p>High save and share rates indicate content that moves people beyond passive scrolling to active engagement and advocacy. People don't save or share mediocre content.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <div class="card-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3>Strategic thinking</h3>
+                        <p>Every campaign reflects understanding of brand positioning, audience behavior, and platform mechanics. This isn't luck—it's strategy executed perfectly.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <div class="card-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3>Growth mindset</h3>
+                        <p>I'm always evolving. Trends change. Algorithms shift. I stay ahead by constantly learning and testing. That's how you stay relevant in digital.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer id="contact">
+        <div class="container">
+            <h2>Let's Create Something Powerful</h2>
+            <p>Ready to turn your vision into a viral moment?</p>
+            
+            <div class="social-links">
+                <a href="https://www.tiktok.com/@ba.ya.nda" title="TikTok" target="_blank">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+                <a href="https://www.instagram.com/b.a.y.a.n.d.a" title="Instagram" target="_blank">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="mailto:mvelasebayanda@gmail.com" title="Email">
+                    <i class="fas fa-envelope"></i>
+                </a>
+                <a href="tel:+27714298675" title="Phone">
+                    <i class="fas fa-phone"></i>
+                </a>
+            </div>
+            
+            <p><strong>071 429 8675</strong> | <strong>mvelasebayanda@gmail.com</strong></p>
+            <p style="font-size: 12px; color: #ccc; margin-top: 2rem;">Bayanda Mvelase | Content Creator & Social Media Specialist | Johannesburg, South Africa</p>
+        </div>
+    </footer>
+
+    <script>
+        function switchTab(event, tabName) {
+            const contents = document.querySelectorAll('.tab-content');
+            const buttons = document.querySelectorAll('.tab-button');
+            
+            contents.forEach(content => content.classList.remove('active'));
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.closest('.tab-button').classList.add('active');
+        }
+        
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+        
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+            document.querySelector('.theme-toggle i').classList.toggle('fa-moon');
+            document.querySelector('.theme-toggle i').classList.toggle('fa-sun');
+        }
+        
+        window.addEventListener('load', () => {
+            if (localStorage.getItem('theme') === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.querySelector('.theme-toggle i').classList.remove('fa-moon');
+                document.querySelector('.theme-toggle i').classList.add('fa-sun');
+            }
+        });
+    </script>
+</body>
+</html>
